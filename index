@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Green Apron | Fresh Food Blog</title>
+    <style>
+        /* CSS Styling */
+        :root {
+            --primary-green: #2e7d32;
+            --light-green: #e8f5e9;
+            --accent-green: #81c784;
+            --dark-text: #2c3e50;
+            --bg-color: #f9fbf9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Search Bar Feature */
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            padding: 10px 20px;
+            width: 300px;
+            border: 2px solid var(--accent-green);
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 8px rgba(46, 125, 50, 0.2);
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(rgba(46, 125, 32, 0.1), rgba(46, 125, 32, 0.2)), url('https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        /* Main Content & Grid Layout */
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            color: var(--primary-green);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            border-left: 5px solid var(--primary-green);
+            padding-left: 10px;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* Recipe Post Cards */
+        .post-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .post-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .post-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .post-tag {
+            background-color: var(--light-green);
+            color: var(--primary-green);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            align-self: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .post-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+        }
+
+        .post-desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* Interactions Row */
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .read-btn {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .read-btn:hover {
+            background-color: #1b5e20;
+        }
+
+        .like-btn {
+            background: none;
+            border: none;
+            color: #e57373;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Recipe Modal Pop-up Feature */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-modal:hover {
+            color: black;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">🌿 The Green Apron</a>
+            <div class="search-box">
+                <input type="text" id="recipeSearch" class="search-input" placeholder="Search healthy recipes..." oninput="filterRecipes()">
+            </div>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Simple. Fresh. Delicious.</h1>
+        <p>Explore healthy recipes made with love and green ingredients</p>
+    </div>
+
+    <main>
+        <h2 class="section-title">Latest Recipes</h2>
+        <div class="blog-grid" id="blogGrid">
+            </div>
+    </main>
+
+    <div class="modal" id="recipeModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" style="color: var(--primary-green); margin-bottom: 15px;"></h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 The Green Apron Food Blog. Designed beautifully with Green vibes.</p>
+    </footer>
+
+    <script>
+        // Recipe Data Array representing blog articles
+        const recipes = [
+            {
+                id: 1,
+                title: "Crunchy Avocado Green Salad",
+                tag: "Salads",
+                desc: "A refreshing blend of crisp cucumbers, creamy avocado slices, and spinach leaf toppings thrown in a light zesty lime vinaigrette.",
+                image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80",
+                likes: 24,
+                fullRecipe: "<h4>Ingredients:</h4><p>Spinach, 1 Avocado, 1 Cucumber, Olive oil, Lime juice, Salt & Pepper.</p><br><h4>Instructions:</h4><p>Chop the greens and avocado. Toss together in a large bowl. Drizzle with freshly squeezed lime juice and organic olive oil.</p>"
+            },
+            {
+                id: 2,
+                title: "Creamy Pesto Spinach Pasta",
+                tag: "Pasta",
+                desc: "An easy 15-minute comfort meal containing whole wheat pasta folded into rich homemade basil pesto and sautéed organic baby spinach.",
+                image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=500&q=80",
+                likes: 42,
+                fullRecipe: "<h4>Ingredients:</h4><p>Whole wheat pasta, Fresh basil leaves, Garlic, Pine nuts, Parmesan cheese, Spinach.</p><br><h4>Instructions:</h4><p>Boil pasta. Blend basil, garlic, pine nuts, and cheese to make fresh pesto sauce. Mix sauce into hot drained pasta alongside spinach leaves.</p>"
+            },
+            {
+                id: 3,
+                title: "Matcha Detox Smoothie Bowl",
+                tag: "Breakfast",
+                desc: "Power up your mornings with antioxidants. Frozen bananas blended perfectly with Japanese pure matcha green tea powder and almond milk.",
+                image: "https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&fit=crop&w=500&q=80",
+                likes: 19,
+                fullRecipe: "<h4>Ingredients:</h4><p>1 tsp Matcha powder, 2 Frozen bananas, 1/2 cup Almond milk, Chia seeds, Berries for topping.</p><br><h4>Instructions:</h4><p>Blend the frozen bananas, matcha powder, and almond milk until smooth. Pour into a bowl and arrange your favorite berries and seeds on top.</p>"
+            }
+        ];
+
+        const blogGrid = document.getElementById('blogGrid');
+        const modal = document.getElementById('recipeModal');
+
+        // Function to render recipes into the grid dynamic layout
+        function displayRecipes(recipesToShow) {
+            blogGrid.innerHTML = "";
+            
+            if(recipesToShow.length === 0) {
+                blogGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #888; padding: 40px;">No recipes match your search criteria.</p>`;
+                return;
+            }
+
+            recipesToShow.forEach(recipe => {
+                const card = document.createElement('div');
+                card.classList.add('post-card');
+                card.innerHTML = `
+                    <img src="${recipe.image}" alt="${recipe.title}" class="post-img">
+                    <div class="post-content">
+                        <span class="post-tag">${recipe.tag}</span>
+                        <h3 class="post-title">${recipe.title}</h3>
+                        <p class="post-desc">${recipe.desc}</p>
+                        <div class="post-footer">
+                            <button class="read-btn" onclick="openModal(${recipe.id})">View Recipe</button>
+                            <button class="like-btn" onclick="likeRecipe(${recipe.id}, this)">
+                                ❤️ <span>${recipe.likes}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                blogGrid.appendChild(card);
+            });
+        }
+
+        // Feature 1: Realtime Search/Filter bar input logic
+        function filterRecipes() {
+            const query = document.getElementById('recipeSearch').value.toLowerCase();
+            const filtered = recipes.filter(recipe => 
+                recipe.title.toLowerCase().includes(query) || 
+                recipe.tag.toLowerCase().includes(query) ||
+                recipe.desc.toLowerCase().includes(query)
+            );
+            displayRecipes(filtered);
+        }
+
+        // Feature 2: Interactive Counter "Like Button" Click Event 
+        function likeRecipe(id, buttonElement) {
+            const recipe = recipes.find(r => r.id === id);
+            if(recipe) {
+                recipe.likes++;
+                buttonElement.querySelector('span').innerText = recipe.likes;
+                // Tiny visual feedback animation style
+                buttonElement.style.transform = "scale(1.2)";
+                setTimeout(() => buttonElement.style.transform = "scale(1)", 200);
+            }
+        }
+
+        // Feature 3: Dynamic Detail Modal popups to preserve clean views
+        function openModal(id) {
+            const recipe = recipes.find(r => r.id === id);
+            if(recipe) {
+                document.getElementById('modalTitle').innerText = recipe.title;
+                document.getElementById('modalBody').innerHTML = recipe.fullRecipe;
+                modal.style.display = "flex";
+            }
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Close modal if user clicks outside content panel box
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Initial setup load
+        displayRecipes(recipes);
+    </script>
+</body>
+</html>
